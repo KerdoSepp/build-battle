@@ -1,0 +1,17 @@
+[package]
+name = "kerdo/build-battle"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+[dependencies]
+# Packages available to the server and client.
+
+dataservicetyped = "leifstout/dataservicetyped@1.1.0"
+cmdr = "evaera/cmdr@1.12.0"
+signal = "sleitnick/signal@2.0.3"
+topbarplus = "1foreverhd/topbarplus@3.4.0"
+ripple = "littensy/ripple@0.10.2"
+windshake = "boatbomber/windshake@2.0.3"
+smartbone-2 = "jakeywastaken/smartbone-2@^0.3.0"

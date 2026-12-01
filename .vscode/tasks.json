@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Wally: Install Packages",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/install-packages.ps1"],
+      "osx": { "command": "bash", "args": ["${workspaceFolder}/scripts/install-packages.sh"] },
+      "linux": { "command": "bash", "args": ["${workspaceFolder}/scripts/install-packages.sh"] },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Blink: Generate Network",
+      "type": "process",
+      "command": "blink",
+      "args": ["network"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests: Foundation",
+      "type": "process",
+      "command": "python3",
+      "args": ["${workspaceFolder}/tests/run.py"],
+      "windows": { "command": "python" },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Rojo: Serve (34876)",
+      "type": "process",
+      "command": "rojo",
+      "args": ["serve", "default.project.json"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

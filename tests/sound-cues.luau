@@ -1,0 +1,27 @@
+local Cues = loadRoundSoundCues()
+local function snapshot(changes)
+	local value = { Phase = "Build", EndsAt = 100, RoundId = 1, Owner = 10, Winner = 0, Mode = "Round" }
+	for key, item in changes or {} do value[key] = item end
+	return value
+end
+local cues = Cues.new(10)
+assert(#cues.Update(snapshot(), 94) == 0, "Joining mid-round never replays the start fanfare")
+assert(cues.Update(snapshot(), 95)[1] == "Countdown")
+assert(#cues.Update(snapshot(), 95.1) == 0, "A displayed second produces only one tick")
+assert(cues.Update(snapshot(), 98)[1] == "Countdown", "A delayed frame emits only its current tick")
+assert(#cues.Update(snapshot(), 100) == 0, "Zero does not beep")
+assert(cues.Update(snapshot({ Phase = "Voting", EndsAt = 112 }), 100)[1] == "VotingStart")
+assert(#cues.Update(snapshot({ Phase = "Voting", EndsAt = 112 }), 100.1) == 0)
+assert(cues.Update(snapshot({ Phase = "Voting", EndsAt = 124, Owner = 20 }), 112)[1] == "PlotReveal")
+assert(cues.Update(snapshot({ Phase = "Results", Winner = 10, EndsAt = 135 }), 124)[1] == "Win")
+assert(#cues.Update(snapshot({ Phase = "Results", Winner = 10, EndsAt = 135 }), 124.1) == 0)
+assert(cues.Update(snapshot({ Phase = "Lobby", EndsAt = 0, Mode = "" }), 135)[1] == "LobbyReturn")
+assert(cues.Update(snapshot({ Phase = "Lobby", EndsAt = 0, Mode = "Sandbox" }), 136)[1] == "SandboxEnter")
+assert(#cues.Update(snapshot({ Phase = "Lobby", EndsAt = 0, Mode = "Sandbox" }), 150) == 0, "Sandbox has no countdown")
+local transition = cues.Update(snapshot({ RoundId = 2 }), 151)
+assert(#transition == 1 and transition[1] == "RoundStart", "Sandbox handoff produces only the round cue")
+assert(cues.Update(snapshot({ Phase = "Results", RoundId = 2, Winner = 20 }), 160)[1] == "Results", "Only the winner hears their victory cue")
+local spectator = Cues.new(30)
+spectator.Update(snapshot({ Mode = "" }), 94)
+assert(#spectator.Update(snapshot({ Mode = "" }), 95) == 0, "Spectators do not hear someone else's build countdown")
+print("Sound cues: late join, deduplication, countdown stalls, plot tours, personal wins and sandbox handoff passed")

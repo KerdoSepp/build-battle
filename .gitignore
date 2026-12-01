@@ -1,0 +1,18 @@
+# Generated package and editor sourcemaps.
+/*.sourcemap.json
+/sourcemap.json
+
+# Local Studio locks, backups, and machine files.
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxl.autosave
+*.rbxlx.autosave
+.DS_Store
+Thumbs.db
+__pycache__/
+*.rbxl
+*.rbxlx
+# Wally installs are generated; retain the empty folders for Rojo.
+/Packages/*
+!/Packages/.gitkeep
+

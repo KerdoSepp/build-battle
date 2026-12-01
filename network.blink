@@ -1,0 +1,54 @@
+option ServerOutput = "src/server/Network.luau"
+option ClientOutput = "src/shared/Network/Client.luau"
+option TypesOutput = "src/shared/Network/Types.luau"
+option RemoteScope = "BuildBattle"
+
+event BuildRequest {
+    From: Client,
+    Type: Reliable,
+    Call: SingleAsync,
+    Data: struct {
+        RequestId: u32,
+        SessionId: u32,
+        Action: enum { Place, Delete },
+        Target: Instance?,
+        Cell: vector?,
+        Tint: vector?,
+        Material: string?,
+        Transparency: f32?,
+    }
+}
+
+event RatePlot {
+    From: Client,
+    Type: Reliable,
+    Call: SingleAsync,
+    Data: struct {
+        RequestId: u32,
+        RoundId: u32,
+        OwnerUserId: f64,
+        Rating: u8,
+    }
+}
+
+event LeaveSandbox {
+    From: Client,
+    Type: Reliable,
+    Call: SingleAsync,
+    Data: struct {
+        SessionId: u32,
+    }
+}
+
+event ActionResult {
+    From: Server,
+    Type: Reliable,
+    Call: SingleAsync,
+    Data: struct {
+        RequestId: u32,
+        Kind: enum { Build, Vote },
+        Success: boolean,
+        Message: string,
+    }
+}
+
